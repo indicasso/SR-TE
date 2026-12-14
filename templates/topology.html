@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <title>Network topology</title>
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <style>
+    #network { height: 85vh; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>SR-TE topology</h1>
+  <div id="network"></div>
+
+  <script>
+    fetch("/api/topology")
+      .then(response => response.json())
+      .then(data => {
+        const nodes = new vis.DataSet(data.nodes);
+        const edges = new vis.DataSet(data.edges);
+        const options = {
+          nodes: { shape: "box" },
+          groups: {
+            host: { color: "#b7e4c7" },
+            customer: { color: "#ffd6a5" },
+            edge: { color: "#a0c4ff" },
+            core: { color: "#d8c4f1" }
+          },
+          edges: { smooth: false },
+          physics: { stabilization: true }
+        };
+
+        new vis.Network(
+          document.getElementById("network"),
+          { nodes, edges },
+          options
+        );
+      });
+  </script>
+</body>
+</html>
