@@ -192,8 +192,6 @@ def run():
     topo = NetworkTopo()
 
     net = Mininet(topo=topo, controller=None)
-   # net.addController('c0', controller=RemoteController,
-   #                 ip='192.168.56.103', port=6653)
 
     for r in ['pe1','pe2','p1','p2','p3','p4','p5','p6']:
         n = net[r]
@@ -201,7 +199,9 @@ def run():
         n.cmd('sysctl -w net.ipv4.conf.default.rp_filter=0')
 
     pe1 = net.get('pe1')
+    pe2 = net.get('pe2')
     Intf('eth1', node=pe1)
+    Intf('eth1', node=pe2)
 
     info(net['ce_r1'].cmd("/usr/lib/frr/frrinit.sh start 'ce_r1'"))
     info(net['ce_r2'].cmd("/usr/lib/frr/frrinit.sh start 'ce_r2'"))
@@ -218,7 +218,8 @@ def run():
 
     pe1.cmd('ip addr add 192.168.56.201/24 dev eth1')
     pe1.cmd('ip link set eth1 up')
-
+    pe2.cmd('ip addr add 192.168.56.202/24 dev eth1')
+    pe2.cmd('ip link set eth1 up')
     CLI(net)
 
 
