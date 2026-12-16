@@ -201,7 +201,7 @@ def run():
     pe1 = net.get('pe1')
     pe2 = net.get('pe2')
     Intf('eth1', node=pe1)
-    Intf('eth1', node=pe2)
+    Intf('eth2', node=pe2)
 
     info(net['ce_r1'].cmd("/usr/lib/frr/frrinit.sh start 'ce_r1'"))
     info(net['ce_r2'].cmd("/usr/lib/frr/frrinit.sh start 'ce_r2'"))
@@ -218,8 +218,8 @@ def run():
 
     pe1.cmd('ip addr add 192.168.56.201/24 dev eth1')
     pe1.cmd('ip link set eth1 up')
-    pe2.cmd('ip addr add 192.168.56.202/24 dev eth1')
-    pe2.cmd('ip link set eth1 up')
+    pe2.cmd('ip addr add 192.168.56.202/24 dev eth2')
+    pe2.cmd('ip link set eth2 up')
     CLI(net)
 
 
